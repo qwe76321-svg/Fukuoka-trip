@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>福岡 8 日冬之旅</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body, html { background-color: #020617; color: #f3f4f6; margin: 0; padding: 0; height: 100%; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+        const itineraryData = [
+            { day: 1, date: "12/12 (五)", title: "抵達福岡", color: "bg-amber-900/40 text-amber-200 border border-amber-700/50", events: [ { time: "19:35", title: "抵達福岡國際機場", emoji: "✈️", type: "transport", note: "辦理入境手續、領取行李", imageUrl: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?q=80&w=800&auto=format&fit=crop", query: "Fukuoka Airport International Terminal" }, { time: "21:00", title: "搭車前往住宿", emoji: "🚕", type: "transport", note: "建議搭乘計程車或地鐵", query: "Fukuoka Airport" }, { time: "21:30", title: "Sumiyoshi apartment", emoji: "🛏️", type: "stay", note: "辦理入住，早點休息", imageUrl: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=800&auto=format&fit=crop", query: "Sumiyoshi apartment Fukuoka" } ] },
+            { day: 2, date: "12/13 (六)", title: "市區巡禮 & 租車", color: "bg-blue-900/40 text-blue-200 border border-blue-700/50", events: [ { time: "08:30", title: "Fuk Coffee", emoji: "☕", type: "food", note: "晨間咖啡 (45分)", imageUrl: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop", query: "Fuk Coffee Fukuoka" }, { time: "09:45", title: "LaLaport 福岡", emoji: "🤖", type: "activity", note: "門口與 1:1 鋼彈合照", imageUrl: "https://images.unsplash.com/photo-1552689534-112263a2469d?q=80&w=800&auto=format&fit=crop", query: "LaLaport Fukuoka Gundam" }, { time: "10:00", title: "扭蛋之森 & Moff cafe", emoji: "🐱", type: "activity", note: "轉扭蛋與親近小動物", imageUrl: "https://images.unsplash.com/photo-1606006456209-482270274712?q=80&w=800&auto=format&fit=crop", query: "Gachagacha no Mori LaLaport Fukuoka" }, { time: "13:30", title: "福岡玩具美術館", emoji: "🧸", type: "activity", note: "Fukuoka Toy Museum", imageUrl: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?q=80&w=800&auto=format&fit=crop", query: "Fukuoka Toy Museum" }, { time: "19:30", title: "Sky Rental Store 取車", emoji: "🚗", type: "important", note: "⚠️ 務必準時", imageUrl: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800&auto=format&fit=crop", query: "Sky Rental Car Fukuoka" } ] },
+            { day: 3, date: "12/14 (日)", title: "高千穗 & 阿蘇", color: "bg-emerald-900/40 text-emerald-200 border border-emerald-700/50", events: [ { time: "06:30", title: "極早出門", emoji: "⏰", type: "important", note: "⚠️ 車程長，預約了划船不可遲到！", query: "" }, { time: "09:30", title: "高千穗峽 划船", emoji: "🚣", type: "activity", note: "享受峽谷絕景 (50分)", imageUrl: "https://images.unsplash.com/photo-1596716768393-27038c119e83?q=80&w=800&auto=format&fit=crop", query: "Takachiho Gorge Boat Rental" }, { time: "11:30", title: "高千穗流水麵", emoji: "🍜", type: "food", note: "體驗特色料理", imageUrl: "https://images.unsplash.com/photo-1598155523122-38423bd4d6bc?q=80&w=800&auto=format&fit=crop", query: "Chiho no Ie Takachiho" }, { time: "14:00", title: "阿蘇中岳火山口", emoji: "🌋", type: "activity", note: "視狀況參觀活火山", imageUrl: "https://images.unsplash.com/photo-1620033066657-36e39527e020?q=80&w=800&auto=format&fit=crop", query: "Mount Aso Nakadake Crater" }, { time: "15:00", title: "草千里 Green Park", emoji: "🐎", type: "activity", note: "大草原散步、咖啡廳休息", imageUrl: "https://images.unsplash.com/photo-1565619624098-e7d6928d3436?q=80&w=800&auto=format&fit=crop", query: "Kusasenri Green Park" }, { time: "18:30", title: "由布院晚餐", emoji: "🍱", type: "food", note: "建議預先訂位 (釜飯/燒肉)", imageUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop", query: "Yufuin Restaurant" }, { time: "20:30", title: "湯布院 良旅屋 ETAVIA", emoji: "♨️", type: "stay", note: "入住溫泉區民宿", imageUrl: "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?q=80&w=800&auto=format&fit=crop", query: "Yufuin Ryokan Etavia" } ] },
+            { day: 4, date: "12/15 (一)", title: "由布院 & 動物園", color: "bg-orange-900/40 text-orange-200 border border-orange-700/50", events: [ { time: "08:15", title: "金鱗湖晨霧", emoji: "🌫️", type: "activity", note: "夢幻晨間散步", imageUrl: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=800&auto=format&fit=crop", query: "Kinrin Lake Yufuin" }, { time: "09:15", title: "湯之坪街道", emoji: "🍡", type: "activity", note: "B-Speak, Milch, 史努比茶屋", imageUrl: "https://images.unsplash.com/photo-1528659567995-1755104618a3?q=80&w=800&auto=format&fit=crop", query: "Yunotsubo Street Yufuin" }, { time: "11:15", title: "COMICO ART MUSEUM", emoji: "🎨", type: "activity", note: "隈研吾建築巡禮", imageUrl: "https://images.unsplash.com/photo-1518998053901-5348d3969105?q=80&w=800&auto=format&fit=crop", query: "COMICO ART MUSEUM YUFUIN" }, { time: "13:00", title: "九州自然動物園", emoji: "🦁", type: "activity", note: "African Safari 叢林巴士餵食", imageUrl: "https://images.unsplash.com/photo-1575550959106-5a7defe28b56?q=80&w=800&auto=format&fit=crop", query: "African Safari Kyushu" }, { time: "18:00", title: "抵達福岡市區晚餐", emoji: "🍜", type: "food", note: "返回都市", imageUrl: "https://images.unsplash.com/photo-1555529733-0e670560f7e1?q=80&w=800&auto=format&fit=crop", query: "Hakata Station Dinner" } ] },
+            { day: 5, date: "12/16 (二)", title: "糸島海線 & 還車", color: "bg-cyan-900/40 text-cyan-200 border border-cyan-700/50", events: [ { time: "09:00", title: "二見浦夫妻石", emoji: "⛩️", type: "activity", note: "白色鳥居與海景打卡", imageUrl: "https://images.unsplash.com/photo-1605626884615-546dc54e3843?q=80&w=800&auto=format&fit=crop", query: "Sakurai Futamigaura of Meotoiwa" }, { time: "10:15", title: "芥屋大門觀光船", emoji: "🚢", type: "activity", note: "視風浪決定，備案：龍貓步道", imageUrl: "https://images.unsplash.com/photo-1506477331477-33d5d8b3dc85?q=80&w=800&auto=format&fit=crop", query: "Keya no Oto Tour Boat" }, { time: "11:30", title: "海景午餐", emoji: "🍤", type: "food", note: "Itoshima Seafood Restaurant", imageUrl: "https://images.unsplash.com/photo-1625937329935-29631badd40b?q=80&w=800&auto=format&fit=crop", query: "Itoshima Seafood Restaurant Futamigaura" }, { time: "13:30", title: "手工花鹽布丁", emoji: "🍮", type: "food", note: "またいちの塩 製鹽所", imageUrl: "https://images.unsplash.com/photo-1543573852-1a71a6ce19bc?q=80&w=800&auto=format&fit=crop", query: "Mataichi no Shio Itoshima" }, { time: "14:30", title: "Itoshima Berry Farm", emoji: "🛍️", type: "activity", note: "購買草莓商品 (30分)", imageUrl: "https://images.unsplash.com/photo-1585669146115-c2680f533a1e?q=80&w=800&auto=format&fit=crop", query: "Itoshima Berry Farm" }, { time: "19:30", title: "Sky Rental Store 還車", emoji: "🚗", type: "important", note: "⚠️ 準時還車，記得加滿油", imageUrl: "https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=800&auto=format&fit=crop", query: "Sky Rental Car Fukuoka" } ] },
+            { day: 6, date: "12/17 (三)", title: "草莓 & 太宰府", color: "bg-pink-900/40 text-pink-200 border border-pink-700/50", events: [ { time: "08:20", title: "出門 (地鐵+西鐵)", emoji: "🚃", type: "transport", note: "前往小郡福田農場", query: "Nishitetsu Fukuoka (Tenjin) Station" }, { time: "10:00", title: "福田農場 採草莓", emoji: "🍓", type: "activity", note: "★已預約時段★", imageUrl: "https://images.unsplash.com/photo-1632594635672-001099f7d02d?q=80&w=800&auto=format&fit=crop", query: "Fukuda Farm Berry Fields Ogori" }, { time: "13:30", title: "太宰府天滿宮", emoji: "🐂", type: "activity", note: "摸御神牛、參拜", imageUrl: "https://images.unsplash.com/photo-1596728568601-527e025f1906?q=80&w=800&auto=format&fit=crop", query: "Dazaifu Tenmangu" }, { time: "14:30", title: "表參道吃梅枝餅", emoji: "🍘", type: "food", note: "參道逛街、星巴克", imageUrl: "https://images.unsplash.com/photo-1596549247169-9069695d8521?q=80&w=800&auto=format&fit=crop", query: "Dazaifu Omotesando" }, { time: "15:30", title: "太宰府遊樂園", emoji: "🎡", type: "activity", note: "復古遊樂園體驗", imageUrl: "https://images.unsplash.com/photo-1516131206008-560e81464815?q=80&w=800&auto=format&fit=crop", query: "Dazaifu Amusement Park" } ] },
+            { day: 7, date: "12/18 (四)", title: "童趣 & 聖誕市集", color: "bg-purple-900/40 text-purple-200 border border-purple-700/50", events: [ { time: "10:00", title: "麵包超人博物館", emoji: "🦸", type: "activity", note: "中洲川端站直結 (停留 3.5小時)", imageUrl: "https://images.unsplash.com/photo-1595180630843-057d2d32576c?q=80&w=800&auto=format&fit=crop", query: "Fukuoka Anpanman Children's Museum in Mall" }, { time: "14:00", title: "川端通商店街", emoji: "🛍️", type: "activity", note: "散步、參觀山笠", imageUrl: "https://images.unsplash.com/photo-1574844391694-8743be7c5058?q=80&w=800&auto=format&fit=crop", query: "Kawabata Shopping Arcade" }, { time: "16:00", title: "博多運河城 Canal City", emoji: "⛲", type: "activity", note: "逛街、看水舞秀", imageUrl: "https://images.unsplash.com/photo-1549887534-1541e9326642?q=80&w=800&auto=format&fit=crop", query: "Canal City Hakata" }, { time: "18:30", title: "博多車站聖誕市集", emoji: "🎄", type: "activity", note: "熱紅酒、璀璨燈飾", imageUrl: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=800&auto=format&fit=crop", query: "Christmas Market Hakata Station" } ] },
+            { day: 8, date: "12/19 (五)", title: "最後採買 & 返台", color: "bg-slate-700/40 text-slate-300 border border-slate-600/50", events: [ { time: "11:00", title: "退房 & 寄放行李", emoji: "🛅", type: "stay", note: "博多車站置物櫃", query: "Hakata Station Coin Locker" }, { time: "12:00", title: "最後午餐與補貨", emoji: "🍜", type: "activity", note: "博多站周邊", imageUrl: "https://images.unsplash.com/photo-1532982823661-d0b8cc10f3c5?q=80&w=800&auto=format&fit=crop", query: "Hakata Station" }, { time: "17:30", title: "前往福岡機場", emoji: "✈️", type: "transport", note: "提早 3 小時抵達", imageUrl: "https://images.unsplash.com/photo-1579707963339-38374d922578?q=80&w=800&auto=format&fit=crop", query: "Fukuoka Airport" } ] }
+        ];
+
+        const getEventStyles = (type) => {
+            switch (type) {
+                case 'transport': return { dot: 'bg-blue-500 shadow-blue-500/50', iconColor: 'text-blue-400' };
+                case 'food': return { dot: 'bg-orange-500 shadow-orange-500/50', iconColor: 'text-orange-400' };
+                case 'stay': return { dot: 'bg-indigo-500 shadow-indigo-500/50', iconColor: 'text-indigo-400' };
+                case 'important': return { dot: 'bg-red-500 shadow-red-500/50', iconColor: 'text-red-500' };
+                default: return { dot: 'bg-teal-500 shadow-teal-500/50', iconColor: 'text-teal-400' };
+            }
+        };
+
+        function App() {
+            const [currentDay, setCurrentDay] = useState(0);
+            const dayInfo = itineraryData[currentDay];
+            const handleOpenMap = (event) => {
+                const searchTerm = event.query || event.title;
+                const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchTerm)}`;
+                window.open(url, '_blank');
+            };
+            return (
+                <div className="min-h-screen bg-slate-950 text-gray-100 font-sans pb-24 max-w-md mx-auto shadow-2xl overflow-hidden relative">
+                    <div className="relative h-48 z-0">
+                        <img src="https://images.unsplash.com/photo-1629337583647-758c03565549?q=80&w=1000&auto=format&fit=crop" alt="Fukuoka Vibe" className="w-full h-full object-cover opacity-60" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                    </div>
+                    <div className="absolute top-0 left-0 right-0 p-6 z-20 mt-8">
+                        <h1 className="text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500 drop-shadow-sm">福岡冬の旅 🇯🇵</h1>
+                        <div className="flex items-center mt-2 text-amber-300/80 text-sm font-medium"><span className="tracking-wider">2025.12.12 - 12.19</span></div>
+                    </div>
+                    <div className="py-4 px-4 overflow-x-auto whitespace-nowrap sticky top-0 bg-slate-950/90 backdrop-blur-md z-30 border-b border-slate-800/50 mt-[-20px] rounded-t-3xl hide-scrollbar">
+                        {itineraryData.map((item, index) => (
+                            <button key={index} onClick={() => setCurrentDay(index)} className={`inline-block mr-3 px-5 py-2.5 rounded-full text-sm font-medium transition-all transform duration-300 ${currentDay === index ? `bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-lg shadow-amber-500/30 scale-105` : "bg-slate-800/50 text-slate-400 border border-slate-700/50 hover:bg-slate-800 hover:text-slate-200"}`}>
+                                <span className="block text-[10px] uppercase tracking-wider opacity-80 mb-0.5">Day {item.day}</span>
+                                <span className="font-bold">{item.date.split(' ')[0]}</span>
+                            </button>
+                        ))}
+                    </div>
+                    <div className="px-5 mt-6 relative z-10">
+                        <div className="mb-8">
+                            <div className="flex items-center justify-between">
+                                <h2 className="text-2xl font-bold text-slate-100 tracking-tight">Day {dayInfo.day}</h2>
+                                <span className={`px-4 py-1.5 rounded-full text-xs font-bold backdrop-blur-sm ${dayInfo.color}`}>{dayInfo.title}</span>
+                            </div>
+                            <p className="text-slate-400 text-sm mt-2 ml-1">{dayInfo.date}</p>
+                        </div>
+                        <div className="relative border-l border-slate-700/70 ml-4 space-y-8 pb-8">
+                            {dayInfo.events.map((event, idx) => {
+                                const styles = getEventStyles(event.type);
+                                return (
+                                    <div key={idx} className="relative pl-8 group">
+                                        <div className={`absolute -left-[7px] top-6 w-3.5 h-3.5 rounded-full border-2 border-slate-950 shadow-[0_0_10px] ${styles.dot}`}></div>
+                                        <div className="bg-slate-800/60 backdrop-blur-md rounded-2xl shadow-xl shadow-slate-950/20 border border-slate-700/50 overflow-hidden hover:border-amber-500/30 transition-all cursor-pointer active:scale-[0.98] duration-300 group-hover:shadow-2xl group-hover:shadow-slate-900/30 flex" onClick={() => handleOpenMap(event)}>
+                                            {event.imageUrl && (
+                                                <div className="w-1/3 min-h-[120px] relative overflow-hidden">
+                                                    <img src={event.imageUrl} alt={event.title} className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" />
+                                                    <div className="absolute inset-0 bg-slate-900/20"></div>
+                                                </div>
+                                            )}
+                                            <div className={`${event.imageUrl ? 'w-2/3' : 'w-full'} p-4 flex flex-col justify-center`}>
+                                                <div className={`text-xs font-bold mb-1.5 font-mono tracking-wider ${event.type === 'important' ? 'text-red-400' : 'text-slate-400'}`}>{event.time}</div>
+                                                <h3 className="font-bold text-slate-100 text-base leading-snug flex items-center gap-2">{event.title}</h3>
+                                                <div className="flex items-start gap-2 mt-3"><div className="mt-0.5 text-lg">{event.emoji}</div><span className="text-sm font-medium text-slate-300/90 leading-snug">{event.note}</span></div>
+                                                <div className="mt-3 flex justify-end"><div className="flex items-center text-xs text-amber-400/90 bg-amber-950/40 px-2 py-1 rounded-full border border-amber-500/20">🗺️ 開啟地圖</div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+
+
